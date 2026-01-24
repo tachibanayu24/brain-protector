@@ -8,6 +8,13 @@ import com.tachibanayu24.brainprotector.blocker.BlockAction
 import com.tachibanayu24.brainprotector.blocker.BlockerRegistry
 import com.tachibanayu24.brainprotector.notification.WarningNotificationManager
 import com.tachibanayu24.brainprotector.settings.SettingsRepository
+import com.tachibanayu24.brainprotector.statistics.BlockerType
+import com.tachibanayu24.brainprotector.statistics.StatisticsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * メインのアクセシビリティサービス
@@ -27,6 +34,9 @@ class BlockerAccessibilityService : AccessibilityService() {
 
     private lateinit var notificationManager: WarningNotificationManager
     private lateinit var settingsRepository: SettingsRepository
+    private lateinit var statisticsRepository: StatisticsRepository
+
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private var lastBlockTime = 0L
     private val blockCooldown = 1000L // 1秒間は連続ブロックしない
@@ -35,6 +45,7 @@ class BlockerAccessibilityService : AccessibilityService() {
         super.onCreate()
         notificationManager = WarningNotificationManager(this)
         settingsRepository = SettingsRepository(this)
+        statisticsRepository = StatisticsRepository(this)
         Log.d(TAG, "Service created")
     }
 
@@ -58,6 +69,7 @@ class BlockerAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         super.onDestroy()
         instance = null
+        serviceScope.cancel()
         Log.d(TAG, "Service destroyed")
     }
 
@@ -109,6 +121,18 @@ class BlockerAccessibilityService : AccessibilityService() {
 
                     // 警告通知を表示
                     notificationManager.showWarning(blocker.displayName)
+
+                    // 統計を記録
+                    val blockerType = when (blocker.settingsKey) {
+                        "youtube_shorts_enabled" -> BlockerType.YOUTUBE_SHORTS
+                        "twitter_recommend_enabled" -> BlockerType.TWITTER_RECOMMEND
+                        else -> null
+                    }
+                    blockerType?.let { type ->
+                        serviceScope.launch {
+                            statisticsRepository.recordBlock(type)
+                        }
+                    }
 
                     lastBlockTime = currentTime
                     break // 1回のイベントで1つのブロックのみ

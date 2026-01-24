@@ -36,4 +36,11 @@
     <string name="notification_channel_name">ブロック通知</string>
     <string name="notification_channel_description">コンテンツをブロックした時の通知</string>
     <string name="notification_title">見ちゃだめ</string>
+
+    <!-- Statistics -->
+    <string name="statistics_title">統計</string>
+    <string name="tab_daily">日別</string>
+    <string name="tab_weekly">週別</string>
+    <string name="total_block_count">総ブロック数:</string>
+    <string name="block_count_format">%d回</string>
 </resources>

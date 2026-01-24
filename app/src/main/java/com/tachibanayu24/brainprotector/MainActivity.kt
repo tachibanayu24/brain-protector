@@ -13,7 +13,9 @@ import androidx.core.content.ContextCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tachibanayu24.brainprotector.service.BlockerAccessibilityService
 import com.tachibanayu24.brainprotector.settings.SettingsRepository
+import com.tachibanayu24.brainprotector.statistics.StatisticsRepository
+import com.tachibanayu24.brainprotector.ui.statistics.StatisticsSection
 import com.tachibanayu24.brainprotector.ui.theme.BrainProtectorTheme
 import kotlinx.coroutines.launch
 
@@ -38,10 +42,11 @@ class MainActivity : ComponentActivity() {
         requestNotificationPermission()
 
         val settingsRepository = SettingsRepository(this)
+        val statisticsRepository = StatisticsRepository(this)
 
         setContent {
             BrainProtectorTheme {
-                MainScreen(settingsRepository)
+                MainScreen(settingsRepository, statisticsRepository)
             }
         }
     }
@@ -64,9 +69,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen(settingsRepository: SettingsRepository) {
+fun MainScreen(
+    settingsRepository: SettingsRepository,
+    statisticsRepository: StatisticsRepository
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
 
     // サービスの状態を監視
     var isServiceEnabled by remember { mutableStateOf(BlockerAccessibilityService.isRunning()) }
@@ -93,6 +102,7 @@ fun MainScreen(settingsRepository: SettingsRepository) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(scrollState)
                 .padding(24.dp)
         ) {
             // ヘッダー
@@ -164,6 +174,16 @@ fun MainScreen(settingsRepository: SettingsRepository) {
                     }
                 }
             )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // 統計セクション
+            StatisticsSection(
+                statisticsRepository = statisticsRepository,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 
