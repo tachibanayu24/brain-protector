@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Brain Protector</string>
+
+    <string name="accessibility_service_description">
+        YouTube ShortsやXのおすすめタブなど、中毒性の高いコンテンツをブロックして脳を守ります。
+        このサービスは画面上のUI要素を検出し、対象コンテンツを表示しようとすると自動で回避します。
+    </string>
+
+    <!-- Warning Messages -->
+    <string-array name="warning_messages">
+        <item>お前の人生はそんなに暇じゃない。</item>
+        <item>今の自分を見ろ。これが望んだ姿か？</item>
+        <item>1時間後、何も残らない。それでいいのか？</item>
+        <item>受動的な快楽に逃げるな。</item>
+        <item>その指を止めろ。思考を取り戻せ。</item>
+        <item>アルゴリズムの奴隷になるな。</item>
+        <item>集中力は筋肉だ。今、鍛えろ。</item>
+        <item>お前には時間がない。本当にない。</item>
+        <item>これを見る時間で本が1ページ読めた。</item>
+        <item>脳が腐る音が聞こえるか？</item>
+    </string-array>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="youtube_shorts_blocker">YouTube Shorts ブロッカー</string>
+    <string name="twitter_recommend_blocker">X おすすめタブブロッカー</string>
+    <string name="accessibility_service_status">アクセシビリティサービス</string>
+    <string name="service_enabled">有効</string>
+    <string name="service_disabled">無効 - タップして有効化</string>
+
+    <!-- Disable Confirmation Dialog -->
+    <string name="disable_dialog_title">自分に負けるのか？</string>
+    <string name="disable_dialog_message">ブロッカーを無効にすると、アルゴリズムの餌食になる。それでもいいのか？</string>
+    <string name="disable_confirm">負ける</string>
+    <string name="disable_cancel">まだ戦える</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">ブロック通知</string>
+    <string name="notification_channel_description">コンテンツをブロックした時の通知</string>
+    <string name="notification_title">脳を守った</string>
+</resources>
