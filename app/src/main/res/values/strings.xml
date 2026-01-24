@@ -9,16 +9,13 @@
 
     <!-- Warning Messages -->
     <string-array name="warning_messages">
-        <item>お前の人生はそんなに暇じゃない。</item>
-        <item>今の自分を見ろ。これが望んだ姿か？</item>
-        <item>1時間後、何も残らない。それでいいのか？</item>
-        <item>受動的な快楽に逃げるな。</item>
-        <item>その指を止めろ。思考を取り戻せ。</item>
-        <item>アルゴリズムの奴隷になるな。</item>
-        <item>集中力は筋肉だ。今、鍛えろ。</item>
-        <item>お前には時間がない。本当にない。</item>
-        <item>これを見る時間で本が1ページ読めた。</item>
-        <item>脳が腐る音が聞こえるか？</item>
+        <item>そのコンテンツは人生に必要ありません。</item>
+        <item>脳みそがとろけるコンテンツです。</item>
+        <item>アルゴリズムの奴隷にならないでください。</item>
+        <item>ドパガキ乙</item>
+        <item>受動的な娯楽は脳を退化させます。</item>
+        <item>本を読んでください。</item>
+        <item>仕事をするべきでは？</item>
     </string-array>
 
     <!-- Settings -->
@@ -38,5 +35,5 @@
     <!-- Notification -->
     <string name="notification_channel_name">ブロック通知</string>
     <string name="notification_channel_description">コンテンツをブロックした時の通知</string>
-    <string name="notification_title">脳を守った</string>
+    <string name="notification_title">見ちゃだめ</string>
 </resources>
