@@ -64,7 +64,7 @@ class WarningNotificationManager(private val context: Context) {
         val randomMessage = messages[Random.nextInt(messages.size)]
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notification_title))
             .setContentText(randomMessage)
             .setStyle(NotificationCompat.BigTextStyle().bigText(randomMessage))
