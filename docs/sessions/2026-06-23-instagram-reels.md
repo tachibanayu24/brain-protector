@@ -19,30 +19,35 @@
 | `service/BlockerAccessibilityService.kt` | `instagram_reels_enabled` → `INSTAGRAM_REELS` のマッピング |
 | `res/values/strings.xml` | `instagram_reels_blocker` 文字列、サービス説明を更新 |
 
-## 検出ロジック（要・実機チューニング）
+## 検出ロジック
 
-Instagram は内部でリールを「clips」というコードネームで扱う。リールビューア特有の viewId を
-`InstagramReelsBlocker.clipsPlayerIndicators` に列挙し、`contains` で部分一致判定している。
+当初は「リールビューア特有の viewId (`clips_viewer_*`) を検出」する方式だったが、
+実機 (Pixel 10a) 調査で **ホームフィードにもインラインのリールが埋め込まれており、
+再生画面と同じ `clips_viewer_*` 系 viewId がホーム画面にも常時存在する** ことが判明した。
+このため viewId の有無では区別できず、ホームのスクロールや pull-to-refresh のたびに
+`GoBack` が連発され「フィード先頭に戻される」「アプリが落ちる」誤爆が発生していた。
 
-現在の候補:
+最終的に **ナビゲーションバーのリールタブ (`clips_tab`) が選択状態 (`isSelected=true`)
+かどうか** で判定する方式に変更（X おすすめタブブロッカーと同じ「選択タブ」方式）。
 
-- `clips_viewer_view_pager`
-- `clips_viewer_recycler_view`
-- `clips_viewer_layout`
-- `clips_viewer_container`
-- `clips_swipe_refresh_container`
-- `reel_viewer_media_container`
+実機調査での観測:
 
-これらはバージョン依存のため、**実機の Layout Inspector で実際の viewId を確認して調整**する必要がある。
+| 画面 | `clips_tab` の状態 |
+|------|--------------------|
+| ホーム（インラインリール表示中を含む） | `sel=false` のみ |
+| リールタブを開いた状態 | `sel=true` が出現 |
 
-### 実機での確認手順
+→ `clips_tab` かつ `isSelected=true` のノードが存在すれば「リールを開いている」と判定し `GoBack`。
 
-1. アプリをインストールし、アクセシビリティサービスを有効化
-2. Instagram でリールを再生 → 自動で戻れば成功
-3. 効かない場合: Android Studio の Tools > Layout Inspector でリール再生画面の viewId を確認し、
-   `clipsPlayerIndicators` に追加 / 修正する
-   - 誤爆（ホームフィードのリールプレビュー等で戻ってしまう）する場合は、再生画面に固有の
-     viewId のみへ絞り込む
+検証結果: ホームでのスクロール／pull refresh でブロック発火 0 回、リールタブを開くと 1 回ブロック。
+
+### 効かなくなった場合
+
+Instagram のアップデートで `clips_tab` の viewId や選択状態の扱いが変わる可能性がある。
+調査するには `InstagramReelsBlocker` に viewId と `isSelected` をログ出力するコードを仕込み、
+`adb logcat` でホーム／リール各画面を比較する。
+**uiautomator dump はリール再生中（SurfaceView）では取得できない**ため、
+AccessibilityService 経由のログ出力が確実（uiautomator では root node が空になる）。
 
 ## ビルド・インストール
 
