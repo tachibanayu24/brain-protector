@@ -21,6 +21,7 @@ class SettingsRepository(private val context: Context) {
     companion object {
         private val YOUTUBE_SHORTS_ENABLED = booleanPreferencesKey("youtube_shorts_enabled")
         private val TWITTER_RECOMMEND_ENABLED = booleanPreferencesKey("twitter_recommend_enabled")
+        private val INSTAGRAM_REELS_ENABLED = booleanPreferencesKey("instagram_reels_enabled")
     }
 
     /**
@@ -40,6 +41,14 @@ class SettingsRepository(private val context: Context) {
         }
 
     /**
+     * Instagram リールブロッカーの有効状態を監視
+     */
+    val instagramReelsEnabled: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[INSTAGRAM_REELS_ENABLED] ?: true
+        }
+
+    /**
      * YouTube Shortsブロッカーの有効状態を設定
      */
     suspend fun setYouTubeShortsEnabled(enabled: Boolean) {
@@ -54,6 +63,15 @@ class SettingsRepository(private val context: Context) {
     suspend fun setTwitterRecommendEnabled(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[TWITTER_RECOMMEND_ENABLED] = enabled
+        }
+    }
+
+    /**
+     * Instagram リールブロッカーの有効状態を設定
+     */
+    suspend fun setInstagramReelsEnabled(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[INSTAGRAM_REELS_ENABLED] = enabled
         }
     }
 

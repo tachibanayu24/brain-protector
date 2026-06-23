@@ -48,11 +48,13 @@ class StatisticsRepository(private val context: Context) {
                 val date = today.minusDays(daysAgo.toLong())
                 val youtubeKey = createKey(date, BlockerType.YOUTUBE_SHORTS)
                 val twitterKey = createKey(date, BlockerType.TWITTER_RECOMMEND)
+                val instagramKey = createKey(date, BlockerType.INSTAGRAM_REELS)
 
                 DailyStats(
                     date = date,
                     youtubeCount = preferences[intPreferencesKey(youtubeKey)] ?: 0,
-                    twitterCount = preferences[intPreferencesKey(twitterKey)] ?: 0
+                    twitterCount = preferences[intPreferencesKey(twitterKey)] ?: 0,
+                    instagramCount = preferences[intPreferencesKey(instagramKey)] ?: 0
                 )
             }
         }
@@ -72,21 +74,25 @@ class StatisticsRepository(private val context: Context) {
 
                 var youtubeTotal = 0
                 var twitterTotal = 0
+                var instagramTotal = 0
 
                 for (dayOffset in 0..6) {
                     val date = weekStart.plusDays(dayOffset.toLong())
                     val youtubeKey = createKey(date, BlockerType.YOUTUBE_SHORTS)
                     val twitterKey = createKey(date, BlockerType.TWITTER_RECOMMEND)
+                    val instagramKey = createKey(date, BlockerType.INSTAGRAM_REELS)
 
                     youtubeTotal += preferences[intPreferencesKey(youtubeKey)] ?: 0
                     twitterTotal += preferences[intPreferencesKey(twitterKey)] ?: 0
+                    instagramTotal += preferences[intPreferencesKey(instagramKey)] ?: 0
                 }
 
                 WeeklyStats(
                     weekStart = weekStart,
                     weekNumber = weekStart.get(weekFields.weekOfWeekBasedYear()),
                     youtubeCount = youtubeTotal,
-                    twitterCount = twitterTotal
+                    twitterCount = twitterTotal,
+                    instagramCount = instagramTotal
                 )
             }
         }
@@ -112,16 +118,20 @@ class StatisticsRepository(private val context: Context) {
             if (!thisWeekDate.isAfter(today)) {
                 val youtubeKey = createKey(thisWeekDate, BlockerType.YOUTUBE_SHORTS)
                 val twitterKey = createKey(thisWeekDate, BlockerType.TWITTER_RECOMMEND)
+                val instagramKey = createKey(thisWeekDate, BlockerType.INSTAGRAM_REELS)
                 thisWeekTotal += preferences[intPreferencesKey(youtubeKey)] ?: 0
                 thisWeekTotal += preferences[intPreferencesKey(twitterKey)] ?: 0
+                thisWeekTotal += preferences[intPreferencesKey(instagramKey)] ?: 0
             }
 
             // 先週
             val lastWeekDate = lastWeekStart.plusDays(dayOffset.toLong())
             val youtubeKey = createKey(lastWeekDate, BlockerType.YOUTUBE_SHORTS)
             val twitterKey = createKey(lastWeekDate, BlockerType.TWITTER_RECOMMEND)
+            val instagramKey = createKey(lastWeekDate, BlockerType.INSTAGRAM_REELS)
             lastWeekTotal += preferences[intPreferencesKey(youtubeKey)] ?: 0
             lastWeekTotal += preferences[intPreferencesKey(twitterKey)] ?: 0
+            lastWeekTotal += preferences[intPreferencesKey(instagramKey)] ?: 0
         }
 
         return Pair(thisWeekTotal, lastWeekTotal)
@@ -148,7 +158,8 @@ class StatisticsRepository(private val context: Context) {
  */
 enum class BlockerType {
     YOUTUBE_SHORTS,
-    TWITTER_RECOMMEND
+    TWITTER_RECOMMEND,
+    INSTAGRAM_REELS
 }
 
 /**
@@ -157,9 +168,10 @@ enum class BlockerType {
 data class DailyStats(
     val date: LocalDate,
     val youtubeCount: Int,
-    val twitterCount: Int
+    val twitterCount: Int,
+    val instagramCount: Int
 ) {
-    val total: Int get() = youtubeCount + twitterCount
+    val total: Int get() = youtubeCount + twitterCount + instagramCount
 }
 
 /**
@@ -169,7 +181,8 @@ data class WeeklyStats(
     val weekStart: LocalDate,
     val weekNumber: Int,
     val youtubeCount: Int,
-    val twitterCount: Int
+    val twitterCount: Int,
+    val instagramCount: Int
 ) {
-    val total: Int get() = youtubeCount + twitterCount
+    val total: Int get() = youtubeCount + twitterCount + instagramCount
 }

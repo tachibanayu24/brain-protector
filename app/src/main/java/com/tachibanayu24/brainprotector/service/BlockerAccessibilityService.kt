@@ -126,6 +126,7 @@ class BlockerAccessibilityService : AccessibilityService() {
                     val blockerType = when (blocker.settingsKey) {
                         "youtube_shorts_enabled" -> BlockerType.YOUTUBE_SHORTS
                         "twitter_recommend_enabled" -> BlockerType.TWITTER_RECOMMEND
+                        "instagram_reels_enabled" -> BlockerType.INSTAGRAM_REELS
                         else -> null
                     }
                     blockerType?.let { type ->

@@ -100,14 +100,16 @@ fun StatisticsSection(
                         BarChartData(
                             label = stat.date.format(dayFormatter),
                             youtubeCount = stat.youtubeCount,
-                            twitterCount = stat.twitterCount
+                            twitterCount = stat.twitterCount,
+                            instagramCount = stat.instagramCount
                         )
                     }
                     TabType.WEEKLY -> weeklyStats.map { stat ->
                         BarChartData(
                             label = stat.weekStart.format(weekFormatter),
                             youtubeCount = stat.youtubeCount,
-                            twitterCount = stat.twitterCount
+                            twitterCount = stat.twitterCount,
+                            instagramCount = stat.instagramCount
                         )
                     }
                 }

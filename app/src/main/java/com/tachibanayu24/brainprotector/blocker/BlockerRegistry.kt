@@ -7,7 +7,8 @@ package com.tachibanayu24.brainprotector.blocker
 object BlockerRegistry {
     private val blockers: List<ContentBlocker> = listOf(
         YouTubeShortsBlocker(),
-        TwitterRecommendBlocker()
+        TwitterRecommendBlocker(),
+        InstagramReelsBlocker()
     )
 
     /**

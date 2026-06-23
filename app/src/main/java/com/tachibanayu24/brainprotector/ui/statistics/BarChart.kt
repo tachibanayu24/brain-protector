@@ -32,7 +32,8 @@ import androidx.compose.ui.unit.sp
 data class BarChartData(
     val label: String,
     val youtubeCount: Int,
-    val twitterCount: Int
+    val twitterCount: Int,
+    val instagramCount: Int
 )
 
 /**
@@ -45,12 +46,13 @@ fun BarChart(
 ) {
     val youtubeColor = Color(0xFFe94560) // 赤系
     val twitterColor = Color(0xFF1DA1F2) // 青系
+    val instagramColor = Color(0xFFC13584) // 紫マゼンタ系
     val axisColor = Color(0xFF444444)
     val labelColor = Color(0xFF888888)
 
     val textMeasurer = rememberTextMeasurer()
 
-    val maxValue = data.maxOfOrNull { it.youtubeCount + it.twitterCount } ?: 1
+    val maxValue = data.maxOfOrNull { it.youtubeCount + it.twitterCount + it.instagramCount } ?: 1
     val chartMaxValue = if (maxValue == 0) 1 else maxValue
 
     Column(modifier = modifier) {
@@ -79,7 +81,7 @@ fun BarChart(
 
             data.forEachIndexed { index, item ->
                 val x = startOffset + index * (barWidth + barSpacing)
-                val total = item.youtubeCount + item.twitterCount
+                val total = item.youtubeCount + item.twitterCount + item.instagramCount
                 val totalHeight = if (chartMaxValue > 0) {
                     (total.toFloat() / chartMaxValue) * (chartHeight - 20.dp.toPx())
                 } else 0f
@@ -92,7 +94,11 @@ fun BarChart(
                     (item.twitterCount.toFloat() / total) * totalHeight
                 } else 0f
 
-                // Twitter部分（下）
+                val instagramHeight = if (total > 0) {
+                    (item.instagramCount.toFloat() / total) * totalHeight
+                } else 0f
+
+                // Twitter部分（最下）
                 if (twitterHeight > 0) {
                     drawRoundRect(
                         color = twitterColor,
@@ -102,7 +108,17 @@ fun BarChart(
                     )
                 }
 
-                // YouTube部分（上）
+                // Instagram部分（中）
+                if (instagramHeight > 0) {
+                    drawRoundRect(
+                        color = instagramColor,
+                        topLeft = Offset(x, chartHeight - twitterHeight - instagramHeight),
+                        size = Size(barWidth, instagramHeight),
+                        cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                    )
+                }
+
+                // YouTube部分（最上）
                 if (youtubeHeight > 0) {
                     drawRoundRect(
                         color = youtubeColor,
@@ -137,8 +153,10 @@ fun BarChart(
             verticalAlignment = Alignment.CenterVertically
         ) {
             LegendItem(color = youtubeColor, label = "YouTube Shorts")
-            Spacer(modifier = Modifier.width(24.dp))
+            Spacer(modifier = Modifier.width(16.dp))
             LegendItem(color = twitterColor, label = "X おすすめ")
+            Spacer(modifier = Modifier.width(16.dp))
+            LegendItem(color = instagramColor, label = "Insta リール")
         }
     }
 }

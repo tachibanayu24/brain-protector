@@ -3,7 +3,7 @@
     <string name="app_name">Brain Protector</string>
 
     <string name="accessibility_service_description">
-        YouTube ShortsやXのおすすめタブなど、中毒性の高いコンテンツをブロックして脳を守ります。
+        YouTube ShortsやXのおすすめタブ、Instagramのリールなど、中毒性の高いコンテンツをブロックして脳を守ります。
         このサービスは画面上のUI要素を検出し、対象コンテンツを表示しようとすると自動で回避します。
     </string>
 
@@ -22,6 +22,7 @@
     <string name="settings_title">設定</string>
     <string name="youtube_shorts_blocker">YouTube Shorts ブロッカー</string>
     <string name="twitter_recommend_blocker">X おすすめタブブロッカー</string>
+    <string name="instagram_reels_blocker">Instagram リールブロッカー</string>
     <string name="accessibility_service_status">アクセシビリティサービス</string>
     <string name="service_enabled">有効</string>
     <string name="service_disabled">無効 - タップして有効化</string>

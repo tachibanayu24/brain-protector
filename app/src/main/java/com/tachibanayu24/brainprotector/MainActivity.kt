@@ -91,6 +91,7 @@ fun MainScreen(
     // 設定値を監視
     val youTubeShortsEnabled by settingsRepository.youTubeShortsEnabled.collectAsState(initial = true)
     val twitterRecommendEnabled by settingsRepository.twitterRecommendEnabled.collectAsState(initial = true)
+    val instagramReelsEnabled by settingsRepository.instagramReelsEnabled.collectAsState(initial = true)
 
     // 確認ダイアログの状態
     var showDisableDialog by remember { mutableStateOf<String?>(null) }
@@ -175,6 +176,24 @@ fun MainScreen(
                 }
             )
 
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Instagram リール
+            BlockerToggleCard(
+                title = stringResource(R.string.instagram_reels_blocker),
+                description = "リールを再生しようとすると自動で戻る",
+                isEnabled = instagramReelsEnabled,
+                onToggle = { enabled ->
+                    if (!enabled) {
+                        showDisableDialog = "instagram"
+                    } else {
+                        scope.launch {
+                            settingsRepository.setInstagramReelsEnabled(true)
+                        }
+                    }
+                }
+            )
+
             Spacer(modifier = Modifier.height(32.dp))
 
             // 統計セクション
@@ -195,6 +214,7 @@ fun MainScreen(
                     when (blockerType) {
                         "youtube" -> settingsRepository.setYouTubeShortsEnabled(false)
                         "twitter" -> settingsRepository.setTwitterRecommendEnabled(false)
+                        "instagram" -> settingsRepository.setInstagramReelsEnabled(false)
                     }
                 }
                 showDisableDialog = null
