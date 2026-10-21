@@ -2,9 +2,12 @@ package com.tachibanayu24.brainprotector.notification
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import com.tachibanayu24.brainprotector.MainActivity
 import com.tachibanayu24.brainprotector.R
 import kotlin.random.Random
 
@@ -63,12 +66,22 @@ class WarningNotificationManager(private val context: Context) {
         val messages = context.resources.getStringArray(R.array.warning_messages)
         val randomMessage = messages[Random.nextInt(messages.size)]
 
+        // タップでアプリを起動する
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pendingIntent = PendingIntent.getActivity(
+            context, 0, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notification_title))
             .setContentText(randomMessage)
             .setStyle(NotificationCompat.BigTextStyle().bigText(randomMessage))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setVibrate(longArrayOf(0, 200, 100, 200))
             .build()

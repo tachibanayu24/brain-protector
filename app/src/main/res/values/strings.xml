@@ -28,10 +28,10 @@
     <string name="service_disabled">無効 - タップして有効化</string>
 
     <!-- Disable Confirmation Dialog -->
-    <string name="disable_dialog_title">自分に負けるのか？</string>
-    <string name="disable_dialog_message">ブロッカーを無効にすると、アルゴリズムの餌食になる。それでもいいのか？</string>
-    <string name="disable_confirm">負ける</string>
-    <string name="disable_cancel">まだ戦える</string>
+    <string name="disable_dialog_title">ブロッカーを無効にしますか？</string>
+    <string name="disable_dialog_message">無効にすると、このコンテンツはブロックされなくなります。</string>
+    <string name="disable_confirm">無効にする</string>
+    <string name="disable_cancel">キャンセル</string>
 
     <!-- Notification -->
     <string name="notification_channel_name">ブロック通知</string>

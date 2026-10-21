@@ -46,16 +46,20 @@ class TwitterRecommendBlocker : ContentBlocker {
         return followingTabNode?.let { BlockAction.ClickNode(it) } ?: BlockAction.GoBack
     }
 
+    /**
+     * タブバーのタブを走査する。
+     * contentDescription を持つ View の親が selected / clickable を持つタブ本体になっているため、
+     * 親をタブとしてコールバックに渡す。
+     */
     private fun scanTabBar(node: AccessibilityNodeInfo, callback: (String, AccessibilityNodeInfo) -> Unit) {
         val contentDesc = node.contentDescription?.toString() ?: ""
-        val className = node.className?.toString() ?: ""
 
-        if (contentDesc.isNotEmpty() && className.contains("LinearLayout")) {
+        if (contentDesc == "おすすめ" || contentDesc == "フォロー中") {
             val bounds = Rect()
             node.getBoundsInScreen(bounds)
             // タブバーの位置（Y座標200-500）のみ対象
             if (bounds.top in 200..500) {
-                callback(contentDesc, node)
+                node.parent?.let { callback(contentDesc, it) }
             }
         }
 
